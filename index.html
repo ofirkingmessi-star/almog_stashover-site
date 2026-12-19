@@ -44,15 +44,6 @@ body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-sta
 @keyframes dr{0%{opacity:0;transform:scale(1.18)}60%{opacity:1;transform:scale(.98)}100%{opacity:1;transform:none}}
 @keyframes gone{to{opacity:0;visibility:hidden}}
 
-/* ---------- studio, with sound ---------- */
-.studio{padding:var(--s6) var(--s3);background:#0b0b0b}
-.studio .in{max-width:1120px;margin:0 auto}
-.studio p{margin-top:var(--s2);color:#cfcfcf}
-.player{position:relative;margin-top:var(--s4);border-radius:16px;overflow:hidden;background:#111;aspect-ratio:9/16;max-height:80vh;max-width:460px}
-.player video{width:100%;height:100%;object-fit:cover;display:block}
-.snd{position:absolute;top:12px;right:12px;z-index:2;font:700 16px H;color:var(--ink);background:var(--c);border:0;border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.dk{display:none}
-.snd.on{background:rgba(0,0,0,.65);color:#fff}
 
 @media (min-width:761px){
  .hero{padding:var(--s4) var(--s5) var(--s5)}
@@ -65,11 +56,6 @@ body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-sta
  .line{font-size:20px}
  .txt h1,.txt .line{text-shadow:0 2px 20px rgba(0,0,0,.85)}
  .txt .rest{color:#d6d6d6}
- .studio{padding:var(--s6) var(--s5)}
- .studio .in{display:flex;gap:var(--s5);align-items:center}
- .studio .t{flex:1}
- .player{margin-top:0;flex:none;width:380px}
- .dk{display:flex}.ph{display:none}
 }
 @media (prefers-reduced-motion:reduce){.intro{display:none!important}.rv{animation:none;opacity:1;transform:none}}
 </style></head><body>
@@ -88,20 +74,7 @@ body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-sta
 <div class="intro" id="intro" aria-hidden="true"><div class="tag">מקפיץ את הרחבה</div><div class="hitp"></div><b></b></div>
 </section>
 
-<section class="studio">
-<div class="in">
- <div class="t">
-  <h2><span>43 שניות של מיקס</span><span class="rest">בסטודיו, על CDJ-3000</span></h2>
-  <p>להפעיל סאונד ולשמוע אם זה הסגנון של האירוע שלכם.</p>
-  <a class="btn dk" href="https://wa.me/972548088520?text=%D7%94%D7%99%D7%99%20%D7%90%D7%9C%D7%9E%D7%95%D7%92%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%A8%D7%A6%D7%99%D7%AA%D7%99%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2">לבדוק תאריך בוואטסאפ</a>
- </div>
- <div class="player">
-  <video id="st" src="v/studio.mp4" poster="v/studio-poster.jpg" muted loop playsinline preload="metadata"></video>
-  <button class="snd" id="snd" type="button">🔊 להפעיל סאונד</button>
- </div>
- <a class="btn ph" href="https://wa.me/972548088520?text=%D7%94%D7%99%D7%99%20%D7%90%D7%9C%D7%9E%D7%95%D7%92%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8.%20%D7%A8%D7%A6%D7%99%D7%AA%D7%99%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2">לבדוק תאריך בוואטסאפ</a>
-</div>
-</section>
+
 
 <script>
 (()=>{
@@ -119,10 +92,7 @@ body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-sta
  Promise.race([Promise.all([d?'hit-desk':'hit-phone'].map(n=>{const i=new Image();i.src='v/'+n+'.jpg';return i.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,2500))]).then(go);
  // tap skips the opening
  const it=document.getElementById('intro');it.onclick=()=>{it.classList.add('skip');go();document.querySelectorAll('.hero .rv').forEach(e=>{e.style.animationDelay='0s'})};
- // studio video: plays muted while on screen, sound only after a real tap
- const s=document.getElementById('st'),b=document.getElementById('snd');
- new IntersectionObserver(e=>{if(s.muted&&s.currentTime<4)s.currentTime=4;e[0].isIntersecting?s.play().catch(()=>{}):s.pause()},{threshold:.5}).observe(s);
- b.onclick=()=>{if(s.muted){s.muted=false;s.currentTime=0;s.play();b.textContent='🔇 להשתיק';b.classList.add('on')}else{s.muted=true;b.textContent='🔊 להפעיל סאונד';b.classList.remove('on')}};
+
 })();
 </script>
 </body></html>
