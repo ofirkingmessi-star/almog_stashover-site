@@ -29,14 +29,13 @@ h1 span,h2 span{display:block}
 .cap{position:absolute;z-index:3;top:64px;right:var(--s3);font:700 15px/1 H;background:rgba(0,0,0,.6);border-right:3px solid var(--c);padding:8px 12px;border-radius:4px}
 .txt{position:relative;z-index:3}
 .line{margin-top:var(--s2);font-size:19px}
-.intro{position:absolute;inset:0;z-index:5;background:#000;animation:gone .25s 1.45s forwards;cursor:pointer}
-.intro i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;animation:fl .32s steps(1) forwards}
-.intro i:nth-child(1){background-image:url(v/f1.jpg);animation-delay:.2s}
-.intro i:nth-child(2){background-image:url(v/f2.jpg);animation-delay:.55s}
-.intro i:nth-child(3){background-image:url(v/f3.jpg);animation-delay:.9s}
-.intro b{position:absolute;inset:0;background:#fff;opacity:0;animation:wf .3s 1.25s forwards}
-@keyframes fl{0%{opacity:1;transform:scale(1.08)}100%{opacity:0}}
-@keyframes wf{0%{opacity:.9}100%{opacity:0}}
+.intro{position:absolute;inset:0;z-index:5;background:#000;animation:gone .4s 2.05s forwards;cursor:pointer}
+.intro .tag{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 17px H;letter-spacing:.18em;color:#fff;opacity:0;animation:tag 1s .15s forwards}
+@keyframes tag{0%{opacity:0;transform:scale(.96)}25%{opacity:1}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.intro .hitp{position:absolute;inset:0;background:url(v/hit-phone.jpg) center/cover;opacity:0;animation:hit .5s 1.05s forwards}
+@keyframes hit{0%{opacity:1;transform:scale(1.16) translate(0,0)}25%{transform:scale(1.04) translate(-6px,4px)}45%{transform:scale(1.02) translate(5px,-3px)}65%{transform:scale(1.01) translate(-2px,2px)}100%{opacity:1;transform:none}}
+.intro b{position:absolute;inset:0;background:#fff;opacity:0;animation:wf .35s 1.05s forwards}
+@keyframes wf{0%{opacity:.95}100%{opacity:0}}
 .intro.skip{display:none}
 body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-state:paused}
 .rv{opacity:0;transform:translateY(16px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
@@ -58,6 +57,8 @@ body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-sta
 @media (min-width:761px){
  .hero{padding:var(--s4) var(--s5) var(--s5)}
  .hero{justify-content:center;align-items:center;text-align:center}
+ .intro .hitp{background-image:url(v/hit-desk.jpg)}
+ .intro .tag{font-size:20px}
  .shade{background:radial-gradient(ellipse 50% 55% at 50% 52%,rgba(0,0,0,.78),rgba(0,0,0,.2) 75%),linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 25%)}
  .txt{max-width:720px;margin:0 auto}
  .txt .btn{width:380px;margin-left:auto;margin-right:auto}
@@ -74,17 +75,17 @@ body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-sta
 </style></head><body>
 
 <section class="hero">
-<video class="bg" id="bg" autoplay muted loop playsinline preload="auto" poster="v/poster2-phone.jpg"
- data-phone="v/loop2-phone.mp4" data-desk="v/loop2-desk.mp4" data-pp="v/poster2-phone.jpg" data-pd="v/poster2-desk.jpg"></video>
+<video class="bg" id="bg" autoplay muted loop playsinline preload="auto" poster="v/poster3-phone.jpg"
+ data-phone="v/loop3-phone.mp4" data-desk="v/loop3-desk.mp4" data-pp="v/poster3-phone.jpg" data-pd="v/poster3-desk.jpg"></video>
 <div class="shade"></div>
-<div class="cap rv" id="cap" style="animation-delay:1.5s"></div>
-<div class="name rv" style="animation-delay:1.45s">DJ ALSTRO</div>
+<div class="cap rv" id="cap" style="animation-delay:2.25s"></div>
+<div class="name rv" style="animation-delay:2.2s">DJ ALSTRO</div>
 <div class="txt">
- <h1 class="rv drop" style="animation-delay:1.4s"><span>די-ג׳יי לאירועים</span><span class="rest">פרטיים ולמועדונים</span></h1>
- <p class="line rv" style="animation-delay:1.55s">רחבה מלאה בהאנגר 17. מיינסטרים, האוס, טכנו וטראנס.</p>
- <a class="btn rv" style="animation-delay:1.65s" href="{{WA}}">לבדוק תאריך בוואטסאפ</a>
+ <h1 class="rv drop" style="animation-delay:2.1s"><span>די-ג׳יי לאירועים</span><span class="rest">פרטיים ולמועדונים</span></h1>
+ <p class="line rv" style="animation-delay:2.25s">רחבה מלאה בהאנגר 17. מיינסטרים, האוס, טכנו וטראנס.</p>
+ <a class="btn rv" style="animation-delay:2.35s" href="{{WA}}">לבדוק תאריך בוואטסאפ</a>
 </div>
-<div class="intro" id="intro" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="tag">מקפיץ את הרחבה</div><div class="hitp"></div><b></b></div>
 </section>
 
 <section class="studio">
@@ -109,13 +110,13 @@ body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-sta
  v.poster=d?v.dataset.pd:v.dataset.pp;
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){v.src=d?v.dataset.desk:v.dataset.phone;v.play().catch(()=>{})}
  // one real label per shot: [start second, label]
- const C=[[0,"בסטודיו · CDJ-3000"],[4.5,"האנגר 17 · רחבה מלאה"],[6.5,"אירוע ל-400 לוחמים"],[8.5,"בסטודיו · CDJ-3000"],[13,"אירוע ל-400 לוחמים"],[15,"העמדה בשטח"],[17,"בסטודיו · CDJ-3000"],[21.5,"אירוע ל-400 לוחמים"]];
+ const C=[[0,"בסטודיו · CDJ-3000"],[4.5,"האנגר 17 · רחבה מלאה"],[6.5,"אירוע ל-400 לוחמים"],[8.5,"בסטודיו · CDJ-3000"],[13,"אירוע ל-400 לוחמים"],[17,"בסטודיו · CDJ-3000"]];
  const c=document.getElementById('cap');let last=-1;
  c.textContent=C[0][1];
  (function t(){let k=0;C.forEach((x,j)=>{if(v.currentTime>=x[0])k=j});if(k!==last){last=k;c.textContent=C[k][1]}requestAnimationFrame(t)})();
  // the opening starts only when its 3 photos are loaded (max 2.5s wait)
  const go=()=>document.body.classList.add('go');
- Promise.race([Promise.all(['f1','f2','f3'].map(n=>{const i=new Image();i.src='v/'+n+'.jpg';return i.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,2500))]).then(go);
+ Promise.race([Promise.all([d?'hit-desk':'hit-phone'].map(n=>{const i=new Image();i.src='v/'+n+'.jpg';return i.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,2500))]).then(go);
  // tap skips the opening
  const it=document.getElementById('intro');it.onclick=()=>{it.classList.add('skip');go();document.querySelectorAll('.hero .rv').forEach(e=>{e.style.animationDelay='0s'})};
  // studio video: plays muted while on screen, sound only after a real tap
