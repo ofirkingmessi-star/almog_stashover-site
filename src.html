@@ -10,7 +10,7 @@
 @font-face{font-family:H;src:url(fonts/heebo-latin-400-normal.woff2)format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:H;src:url(fonts/heebo-hebrew-700-normal.woff2)format('woff2');font-weight:700;unicode-range:U+0590-05FF;font-display:swap}
 @font-face{font-family:H;src:url(fonts/heebo-latin-700-normal.woff2)format('woff2');font-weight:700;font-display:swap}
-:root{--c:#39ff88;--ink:#002611;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px}
+:root{--c:#2f8cff;--ink:#ffffff;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#000;color:#fff;font-family:H,system-ui,sans-serif;font-size:18px;line-height:1.65}
 h1,h2{font-family:F,serif;font-weight:900}
@@ -18,7 +18,7 @@ h1{font-size:clamp(42px,11.6vw,72px);line-height:1.02;letter-spacing:-.015em}
 h2{font-size:clamp(30px,8vw,52px);line-height:1.06;letter-spacing:-.01em}
 h1 span,h2 span{display:block}
 .rest{font-size:.68em;color:#bdbdbd;line-height:1.1}
-.btn{display:flex;align-items:center;justify-content:center;height:60px;margin-top:var(--s3);border-radius:14px;font:700 18px H;text-decoration:none;background:var(--c);color:var(--ink);box-shadow:0 8px 24px rgba(57,255,136,.18);transition:transform .15s}
+.btn{display:flex;align-items:center;justify-content:center;height:60px;margin-top:var(--s3);border-radius:14px;font:700 18px H;text-decoration:none;background:#1a5fe0;color:#fff;box-shadow:0 8px 24px rgba(47,140,255,.35);transition:transform .15s}
 .btn:active{transform:translateY(1px)}
 
 /* ---------- opening ---------- */
@@ -29,12 +29,16 @@ h1 span,h2 span{display:block}
 .cap{position:absolute;z-index:3;top:64px;right:var(--s3);font:700 15px/1 H;background:rgba(0,0,0,.6);border-right:3px solid var(--c);padding:8px 12px;border-radius:4px}
 .txt{position:relative;z-index:3}
 .line{margin-top:var(--s2);font-size:19px}
-.intro{position:absolute;inset:0;z-index:5;background:#000;animation:gone .4s 2.05s forwards;cursor:pointer}
-.intro .tag{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 17px H;letter-spacing:.18em;color:#fff;opacity:0;animation:tag 1s .15s forwards}
-@keyframes tag{0%{opacity:0;transform:scale(.96)}25%{opacity:1}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
-.intro .hitp{position:absolute;inset:0;background:url(v/hit-phone.jpg) center/cover;opacity:0;animation:hit .5s 1.05s forwards}
-@keyframes hit{0%{opacity:1;transform:scale(1.16) translate(0,0)}25%{transform:scale(1.04) translate(-6px,4px)}45%{transform:scale(1.02) translate(5px,-3px)}65%{transform:scale(1.01) translate(-2px,2px)}100%{opacity:1;transform:none}}
-.intro b{position:absolute;inset:0;background:#fff;opacity:0;animation:wf .35s 1.05s forwards}
+.intro{position:absolute;inset:0;z-index:5;background:#000;animation:gone .3s 1.45s forwards;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.intro .tag{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .22em;padding:0 16px;font:900 clamp(64px,19vw,170px)/.95 F;letter-spacing:-.02em;color:#fff;text-align:center;animation:pump .32s .95s cubic-bezier(.3,0,.2,1),out .35s 1.3s cubic-bezier(.6,0,.9,.4) forwards}
+.intro .tag span{display:inline-block;opacity:0;animation:slam .3s cubic-bezier(.2,.8,.2,1) forwards}
+.intro .tag span:nth-child(1){animation-delay:.15s}
+.intro .tag span:nth-child(2){animation-delay:.4s}
+.intro .tag span:nth-child(3){animation-delay:.65s;color:var(--c)}
+@keyframes slam{0%{opacity:0;transform:scale(2.4);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes pump{0%{transform:scale(1)}35%{transform:scale(1.12);text-shadow:0 0 40px var(--c),0 0 90px var(--c)}100%{transform:scale(1)}}
+@keyframes out{to{transform:scale(3.2);opacity:0;filter:blur(6px)}}
+.intro b{position:absolute;inset:0;background:radial-gradient(circle farthest-corner,#fff 0,var(--c) 40%,#061a3d 100%);opacity:0;animation:wf .4s 1.3s forwards}
 @keyframes wf{0%{opacity:.95}100%{opacity:0}}
 .intro.skip{display:none}
 body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-state:paused}
@@ -48,8 +52,6 @@ body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-sta
 @media (min-width:761px){
  .hero{padding:var(--s4) var(--s5) var(--s5)}
  .hero{justify-content:center;align-items:center;text-align:center}
- .intro .hitp{background-image:url(v/hit-desk.jpg)}
- .intro .tag{font-size:20px}
  .shade{background:radial-gradient(ellipse 50% 55% at 50% 52%,rgba(0,0,0,.78),rgba(0,0,0,.2) 75%),linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 25%)}
  .txt{max-width:720px;margin:0 auto}
  .txt .btn{width:380px;margin-left:auto;margin-right:auto}
@@ -64,14 +66,14 @@ body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-sta
 <video class="bg" id="bg" autoplay muted loop playsinline preload="auto" poster="v/poster3-phone.jpg"
  data-phone="v/loop3-phone.mp4" data-desk="v/loop3-desk.mp4" data-pp="v/poster3-phone.jpg" data-pd="v/poster3-desk.jpg"></video>
 <div class="shade"></div>
-<div class="cap rv" id="cap" style="animation-delay:2.25s"></div>
-<div class="name rv" style="animation-delay:2.2s">DJ ALSTRO</div>
+<div class="cap rv" id="cap" style="animation-delay:1.65s"></div>
+<div class="name rv" style="animation-delay:1.6s">DJ ALSTRO</div>
 <div class="txt">
- <h1 class="rv drop" style="animation-delay:2.1s"><span>די-ג׳יי לאירועים</span><span class="rest">פרטיים ולמועדונים</span></h1>
- <p class="line rv" style="animation-delay:2.25s">רחבה מלאה בהאנגר 17. מיינסטרים, האוס, טכנו וטראנס.</p>
- <a class="btn rv" style="animation-delay:2.35s" href="{{WA}}">לבדוק תאריך בוואטסאפ</a>
+ <h1 class="rv drop" style="animation-delay:1.45s"><span>די-ג׳יי לאירועים</span><span class="rest">פרטיים ולמועדונים</span></h1>
+ <p class="line rv" style="animation-delay:1.6s">רחבה מלאה בהאנגר 17. מיינסטרים, האוס, טכנו וטראנס.</p>
+ <a class="btn rv" style="animation-delay:1.7s" href="{{WA}}">לבדוק תאריך בוואטסאפ</a>
 </div>
-<div class="intro" id="intro" aria-hidden="true"><div class="tag">מקפיץ את הרחבה</div><div class="hitp"></div><b></b></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="tag"><span>מקפיץ</span><span>את</span><span>הרחבה</span></div><b></b></div>
 </section>
 
 
@@ -89,7 +91,7 @@ body:not(.go) .rv,body:not(.go) .intro,body:not(.go) .intro *{animation-play-sta
  (function t(){let k=0;C.forEach((x,j)=>{if(v.currentTime>=x[0])k=j});if(k!==last){last=k;c.textContent=C[k][1]}requestAnimationFrame(t)})();
  // the opening starts only when its 3 photos are loaded (max 2.5s wait)
  const go=()=>document.body.classList.add('go');
- Promise.race([Promise.all([d?'hit-desk':'hit-phone'].map(n=>{const i=new Image();i.src='v/'+n+'.jpg';return i.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,2500))]).then(go);
+ Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{go();setTimeout(()=>{try{v.currentTime=0;v.play()}catch(e){}},1300)});
  // tap skips the opening
  const it=document.getElementById('intro');it.onclick=()=>{it.classList.add('skip');go();document.querySelectorAll('.hero .rv').forEach(e=>{e.style.animationDelay='0s'})};
 
